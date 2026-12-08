@@ -13,11 +13,14 @@
   if (reduce || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
   } else {
+    // dès que 10 % du bloc est visible (ou une bonne tranche d'un très grand bloc)
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        if (e.isIntersecting && (e.intersectionRatio >= 0.1 || e.intersectionRect.height >= window.innerHeight * 0.2)) {
+          e.target.classList.add("is-in"); io.unobserve(e.target);
+        }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: [0, 0.02, 0.05, 0.1, 0.2] });
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
@@ -51,7 +54,7 @@
       copyText(b.dataset.copy).then(function () {
         b.classList.add("is-done");
         setTimeout(function () { b.classList.remove("is-done"); }, 1400);
-        showToast(label + " copié : " + b.dataset.copy, sw ? getComputedStyle(sw).backgroundColor : "#F2501E");
+        showToast(label + " copié\u00A0: " + b.dataset.copy, sw ? getComputedStyle(sw).backgroundColor : "#F2501E");
       }).catch(function () {});
     });
   });
@@ -94,7 +97,9 @@
     var pad = parseFloat(getComputedStyle(document.querySelector(".wrap")).paddingLeft) || 44;
     var vw = window.innerWidth;
     var wrapLeft = Math.max(0, (vw - document.querySelector(".wrap").offsetWidth) / 2);
-    var x0 = Math.round(wrapLeft + pad * 0.32), x1 = x0 + Math.round(Math.max(10, pad * 0.22));
+    var mob = vw <= 600;
+    var x0 = Math.round(wrapLeft + pad * (mob ? 0.22 : 0.32)), x1 = x0 + (mob ? 8 : Math.round(Math.max(10, pad * 0.22)));
+    var cr = mob ? 5 : 6;
     var r = (x1 - x0) / 2;
     var openers = document.querySelectorAll("[data-stop]");
     var start = document.querySelector(".hero").offsetHeight * 0.55;
@@ -112,8 +117,8 @@
     d += "V" + (docH - 40);
     thread.setAttribute("height", docH);
     thread.style.height = docH + "px";
-    thread.setAttribute("width", x1 + 20);
-    thread.style.width = (x1 + 20) + "px";
+    thread.setAttribute("width", x1 + cr + 2);
+    thread.style.width = (x1 + cr + 2) + "px";
     tGhost.setAttribute("d", d);
     tFill.setAttribute("d", d);
     tLen = tFill.getTotalLength();
@@ -126,7 +131,7 @@
     tStops.innerHTML = "";
     tCircles = stopsY.map(function (s) {
       var c = document.createElementNS(NS, "circle");
-      c.setAttribute("cx", s[0]); c.setAttribute("cy", s[1]); c.setAttribute("r", 6);
+      c.setAttribute("cx", s[0]); c.setAttribute("cy", s[1]); c.setAttribute("r", cr);
       tStops.appendChild(c);
       return { el: c, y: s[1] };
     });
@@ -203,15 +208,25 @@
     M.T1 = { s: s, x: cx - 86.5 * s, y: cy - 85.5 * s };
     M.T2 = { s: s2, x: cx - 351.7 * s2, y: cy - 85.5 * s2 };
     M.k = k;
-    var fs = Math.max(13, 15) / k;
+    var px = W <= 600 ? 13 : 15, fs = px / k, r = Math.max(9, (W <= 600 ? 4 : 6) / k), gap = (W <= 600 ? 8 : 12) / k;
     M.stops.forEach(function (g) {
-      var t = g.querySelector("text"); t.style.fontSize = fs + "px";
-      t.setAttribute("dy", 0);
-      g.querySelector("circle").setAttribute("r", Math.max(9, 6 / k));
+      var t = g.querySelector("text"), c = g.querySelector("circle");
+      var cx = +c.getAttribute("cx"), cy = +c.getAttribute("cy"), side = (W <= 600 && g.dataset.sideM) || g.dataset.side;
+      c.setAttribute("r", r);
+      t.style.fontSize = fs + "px";
+      t.style.strokeWidth = (3.5 / k) + "px";
+      if (side === "right") { t.setAttribute("x", cx + r + gap); t.setAttribute("y", cy + fs * 0.36); t.setAttribute("text-anchor", "start"); }
+      else if (side === "left") { t.setAttribute("x", cx - r - gap); t.setAttribute("y", cy + fs * 0.36); t.setAttribute("text-anchor", "end"); }
+      else if (side === "above-left") { t.setAttribute("x", cx - r * 0.6); t.setAttribute("y", cy - r - gap); t.setAttribute("text-anchor", "end"); }
+      else if (side === "above-right") { t.setAttribute("x", cx + r * 0.6); t.setAttribute("y", cy - r - gap); t.setAttribute("text-anchor", "start"); }
+      else { t.setAttribute("x", cx - r * 0.5); t.setAttribute("y", cy + r + gap + fs * 0.74); t.setAttribute("text-anchor", "end"); }
     });
-    M.rw = Math.max(10, 3 / k);
+    M.rw = 8;
     M.route.style.strokeWidth = M.rw;
     M.centerMapped = M.center.map(function (pt) { return [M.T1.x + pt[0] * s, M.T1.y + pt[1] * s]; });
+  }
+  function mix(a, b, t) {
+    return "rgb(" + a.map(function (v, i) { return Math.round(lerp(v, b[i], t)); }).join(",") + ")";
   }
   function setMap(p) {
     if (!M || !M.T1) return;
@@ -227,7 +242,10 @@
       var on = clamp((draw - M.stopAt[i]) / 0.05, 0, 1);
       if (draw >= 0.999) on = 1;
       g.style.opacity = on * (1 - out);
-      g.querySelector("text").style.opacity = fade;
+      // sur la carte : texte Nuit, contour Neige ; carte effacée : texte blanc, contour Nuit
+      var t = g.querySelector("text");
+      t.style.fill = mix([16, 20, 38], [255, 255, 255], fade);
+      t.style.stroke = mix([244, 243, 238], [16, 20, 38], fade);
     });
     // 4. le tracé se simplifie : une droite, un seul virage arrondi
     if (p >= morphStart) {
@@ -318,7 +336,9 @@
     updateZoom();
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  function relayout() { minText(); buildThread(); layoutMap(); frame(); }
+  function setVw() { document.documentElement.style.setProperty("--vw", document.documentElement.clientWidth + "px"); }
+  function relayout() { setVw(); minText(); buildThread(); layoutMap(); frame(); }
+  setVw();
   window.addEventListener("scroll", onScroll, { passive: true });
   var rT;
   window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(relayout, 120); });

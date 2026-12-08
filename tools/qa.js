@@ -1,6 +1,9 @@
 // Vérification : erreurs console, débordement horizontal, images manquantes, captures de haut en bas,
-// textes sous 12 px hors mockups, hauteur de page, animation carte → logo de 0 à 100 % par pas de 20 %. Usage : node tools/qa.js [url] [dossier]
+// textes sous 12 px hors mockups, hauteur de page, animation carte → logo de 0 à 100 % par pas de 20 %,
+// collisions texte / forme (tools/collisions.js), typographie Ramat (tools/ramat.py). Usage : node tools/qa.js [url] [dossier]
 const { chromium } = require('playwright');
+const col = require('./collisions');
+const { execSync } = require('child_process');
 const url = process.argv[2] || 'http://localhost:8000/';
 const out = process.argv[3] || 'tools/tmp/qa';
 require('fs').mkdirSync(out, { recursive: true });
@@ -19,7 +22,7 @@ require('fs').mkdirSync(out, { recursive: true });
     const shots = w === 1440 || w === 390;
     for (let y = 0; y < H; y += Math.round(h * 0.9)) {
       await p.evaluate(y => window.scrollTo(0, y), y);
-      await p.waitForTimeout(450);
+      await p.waitForTimeout(shots ? 1200 : 300);
       if (shots) await p.screenshot({ path: `${out}/${w}-${String(i).padStart(3, '0')}.jpg`, quality: 60 });
       i++;
     }
@@ -56,7 +59,15 @@ require('fs').mkdirSync(out, { recursive: true });
         await p.screenshot({ path: `${out}/${w}-anim-${Math.round(f * 100)}.jpg`, quality: 70 });
       }
     }
+    if (shots) {
+      await p.addStyleTag({ content: '.rv{opacity:1!important;transform:none!important;transition:none!important}' });
+      const all = new Set();
+      for (let y = 0; y < H; y += h) { await p.evaluate(y => window.scrollTo(0, y), y); await p.waitForTimeout(80); (await col.run(p, w)).forEach(x => all.add(x)); }
+      (await col.mapCheck(p, h)).forEach(x => all.add(x));
+      console.log(`${w} collisions : ${all.size}`, [...all]);
+    }
     await p.close();
   }
   await b.close();
+  try { console.log(execSync('python3 tools/ramat.py').toString().trim().split('\n').pop()); } catch (e) { console.log(e.stdout.toString()); }
 })();
