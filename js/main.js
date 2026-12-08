@@ -246,6 +246,7 @@
       var t = g.querySelector("text");
       t.style.fill = mix([16, 20, 38], [255, 255, 255], fade);
       t.style.stroke = mix([244, 243, 238], [16, 20, 38], fade);
+      t.style.opacity = fade; // sur la carte, les noms de Google suffisent
     });
     // 4. le tracé se simplifie : une droite, un seul virage arrondi
     if (p >= morphStart) {

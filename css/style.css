@@ -931,3 +931,14 @@ figure > .cap, figure > figcaption.cap, .bleed > .cap, .sheet-fig > .cap { margi
   /* rayons : le tableau les donne ; le libellé du schéma ne tient pas à cette largeur */
   .constr__r { display: none; }
 }
+
+/* 4.2 — corrections */
+.ct__row{flex-direction:column;align-items:flex-start;gap:12px}
+.badge{white-space:normal;max-width:100%}
+.insta__head{align-items:flex-start}
+.insta__head div{min-width:0;flex:1}
+.insta__head .cap{display:block;white-space:normal;margin:0;padding:0;text-indent:0;text-align:left}
+.insta__head div>*{margin-left:0!important;padding-left:0!important}
+.cap b+span{margin-left:.5em}
+.bleeds{row-gap:72px}
+.bleed__ph>img{image-rendering:auto}
