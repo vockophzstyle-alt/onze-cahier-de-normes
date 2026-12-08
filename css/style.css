@@ -946,13 +946,13 @@ figure > .cap, figure > figcaption.cap, .bleed > .cap, .sheet-fig > .cap { margi
 /* Animation carte → logo (reprise exacte du portfolio) */
 .onze-track{height:320vh;position:relative}
 .onze-track .sticky-stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;align-content:center;gap:4vh;padding:72px 24px 0;background:radial-gradient(40% 40% at 50% 45%,rgba(242,80,30,.16),transparent 70%),var(--nuit,#101426)}
-.onze-anim{position:relative;width:min(100%,760px,calc((100svh - 200px) * 1033 / 833));aspect-ratio:1033/833;border-radius:8px;overflow:hidden;background:#F4F3EE;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 50px rgba(242,80,30,.16)}
+.onze-anim{position:relative;width:min(100%,1100px,calc((100svh - 200px) * 1504 / 806));aspect-ratio:1504/806;border-radius:8px;overflow:hidden;background:#F4F3EE;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 50px rgba(242,80,30,.16)}
 .onze-anim>*{position:absolute}
 .onze-anim__map,.onze-anim__route{inset:0;width:100%;height:100%}
 .onze-anim__map{object-fit:cover}
-.onze-anim__route .neon{fill:none;stroke:#F2501E;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #F2501E) drop-shadow(0 0 10px rgba(242,80,30,.7))}
-.onze-anim__step{left:50%;top:50%;width:46%;height:auto;transform:translate(-50%,-50%);opacity:0;clip-path:inset(2.5% 3%)}
-.onze-anim__logo{left:50%;top:50%;width:46%;height:auto;aspect-ratio:173/171;transform:translate(-50%,-50%);opacity:0;fill:#F2501E;overflow:visible}
+.onze-anim__route .neon{fill:none;stroke:#F2501E;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #F2501E) drop-shadow(0 0 10px rgba(242,80,30,.7))}
+.onze-anim__step{left:50%;top:50%;width:34%;height:auto;transform:translate(-50%,-50%);opacity:0;clip-path:inset(2.5% 3%)}
+.onze-anim__logo{left:50%;top:50%;width:30%;height:auto;aspect-ratio:173/171;transform:translate(-50%,-50%);opacity:0;fill:#F2501E;overflow:visible}
 .onze-steps{display:flex;gap:28px;list-style:none;margin:0;padding:0;font:600 13px/1 Inter,sans-serif;letter-spacing:.2em}
 .onze-steps li{color:rgba(255,255,255,.45);padding-bottom:8px;position:relative;transition:color .4s}
 .onze-steps li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#F2501E;box-shadow:0 0 8px #F2501E;transform:scaleX(0);transition:transform .4s}
