@@ -13,5 +13,4 @@ Chapitres : 01 Présentation · 02 Logo (animation carte → logo au défilement
 
     python3 tools/build.py
 
-Outils facultatifs (Playwright) : `tools/render.js` (rendus de papeterie et écrans de l'application),
-`tools/fill_photos.py` (incrustation des visuels dans les photos), `tools/qa.js` (vérification et captures).
+Outil facultatif (Playwright) : `tools/qa.js` (vérification et captures).

@@ -152,13 +152,12 @@
 
   /* ---------- 02 · La carte devient le logo ---------- */
   var track = document.getElementById("mapanim");
-  var M = null;
+  var M = null, VBW = 1504, VBH = 806;
   if (track) {
     var svg = track.querySelector(".mapanim__svg");
     M = {
       svg: svg,
       map: svg.querySelector(".ma-map"),
-      glow: svg.querySelector(".ma-glow"),
       route: svg.querySelector(".ma-route"),
       morph: svg.querySelector(".ma-morph"),
       stops: Array.prototype.slice.call(svg.querySelectorAll(".mapanim__stop")),
@@ -172,9 +171,9 @@
       prog: track.querySelector(".mapanim__prog i"),
       step: -1
     };
-    [M.route, M.glow, M.l1, M.l2].forEach(function (p) { p.style.strokeDasharray = "1 1"; p.style.strokeDashoffset = 1; });
-    // échantillons : tracé réel (coordonnées de la carte) et axe simplifié (coordonnées du symbole)
-    var N = 180;
+    [M.route, M.l1, M.l2].forEach(function (p) { p.style.strokeDasharray = "1 1"; p.style.strokeDashoffset = 1; });
+    // échantillons : tracé réel (North Bay vers Hearst) et axe du symbole (repris à l'envers pour suivre le même sens)
+    var N = 200;
     function sample(d) {
       var p = document.createElementNS(NS, "path");
       p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "none");
@@ -185,8 +184,7 @@
       return pts;
     }
     M.real = sample(M.route.getAttribute("d"));
-    M.center = sample(svg.querySelector(".ma-center").getAttribute("d"));
-    // position de chaque arrêt le long du tracé (0 à 1)
+    M.center = sample(svg.querySelector(".ma-center").getAttribute("d")).reverse();
     M.stopAt = M.stops.map(function (g) {
       var c = g.querySelector("circle"), cx = +c.getAttribute("cx"), cy = +c.getAttribute("cy"), best = 0, bd = 1e9;
       M.real.forEach(function (pt, i) { var dd = (pt[0] - cx) * (pt[0] - cx) + (pt[1] - cy) * (pt[1] - cy); if (dd < bd) { bd = dd; best = i; } });
@@ -196,72 +194,68 @@
   function layoutMap() {
     if (!M) return;
     var W = M.svg.clientWidth, H = M.svg.clientHeight;
-    var wide = W / H >= 1.05;
-    var vb = wide ? [-90, 40, 1213, 640] : [60, 60, 720, 640];
-    M.svg.setAttribute("viewBox", vb.join(" "));
-    M.svg.setAttribute("preserveAspectRatio", wide ? "xMidYMid slice" : "xMidYMid meet");
-    var k = wide ? Math.max(W / vb[2], H / vb[3]) : Math.min(W / vb[2], H / vb[3]);
-    var visW = W / k, visH = H / k;
-    var x0 = vb[0] + (vb[2] - visW) / 2, y0 = vb[1] + (vb[3] - visH) / 2;
-    var ui = (wide ? 40 : W < 640 ? 150 : 170) / k;
-    var cx = x0 + visW / 2, cy = y0 + (visH - ui) / 2 + 10 / k;
-    var s = Math.min(visW * (wide ? 0.34 : 0.5), (visH - ui) * 0.6) / 173;
-    var s2 = Math.min(visW * (wide ? 0.6 : 0.84) / 703.35, (visH - ui) * 0.36 / 171);
+    if (!W || !H) return;
+    var k = Math.min(W / VBW, H / VBH);            // carte entière (contain)
+    var visW = W / k, visH = H / k;                 // zone visible en unités de la carte
+    var cx = VBW / 2, cy = VBH / 2;
+    var s = Math.min(visW * 0.42, visH * 0.5, 520) / 173;
+    var s2 = Math.min(visW * 0.78 / 703.35, visH * 0.3 / 171, 1100 / 703.35);
     M.T1 = { s: s, x: cx - 86.5 * s, y: cy - 85.5 * s };
     M.T2 = { s: s2, x: cx - 351.7 * s2, y: cy - 85.5 * s2 };
     M.k = k;
-    var fs = Math.max(15, 13 / k);
+    var fs = Math.max(13, 15) / k;
     M.stops.forEach(function (g) {
-      var t = g.querySelector("text"); t.style.fontSize = fs + "px"; t.style.strokeWidth = (fs / 3) + "px";
-      var c = g.querySelector("circle"); c.setAttribute("r", Math.max(9, 6 / k));
+      var t = g.querySelector("text"); t.style.fontSize = fs + "px";
+      t.setAttribute("dy", 0);
+      g.querySelector("circle").setAttribute("r", Math.max(9, 6 / k));
     });
-    M.route.setAttribute("stroke-width", Math.max(6, 4 / k));
-    M.glow.setAttribute("stroke-width", Math.max(18, 14 / k));
+    M.rw = Math.max(10, 3 / k);
+    M.route.style.strokeWidth = M.rw;
     M.centerMapped = M.center.map(function (pt) { return [M.T1.x + pt[0] * s, M.T1.y + pt[1] * s]; });
   }
   function setMap(p) {
     if (!M || !M.T1) return;
-    // 1. la route 11 s'illumine sur la carte
-    var draw = seg(p, 0.05, 0.24);
+    // 2. la route 11 se dessine, de North Bay à Hearst ; les villes s'allument au passage
+    var draw = seg(p, 0.12, 0.38);
     M.route.style.strokeDashoffset = 1 - draw;
-    M.glow.style.strokeDashoffset = 1 - draw;
-    // 2. la carte s'efface : il reste le tracé réel et ses arrêts
-    var fade = seg(p, 0.25, 0.34);
+    // 3. la carte s'efface, il reste le tracé et ses arrêts
+    var fade = seg(p, 0.40, 0.52);
     M.map.style.opacity = 1 - fade;
-    M.glow.style.opacity = 0.35 * (1 - fade);
-    var morphStart = 0.42, mt = seg(p, morphStart, 0.56);
-    var stopsOut = seg(p, morphStart - 0.02, morphStart + 0.05);
+    var morphStart = 0.56, mt = seg(p, morphStart, 0.70);
+    var out = seg(p, 0.54, 0.6);
     M.stops.forEach(function (g, i) {
-      var on = clamp((draw - M.stopAt[i]) / 0.06 + (draw >= 1 ? 1 : 0), 0, 1);
-      g.style.opacity = on * (1 - stopsOut);
+      var on = clamp((draw - M.stopAt[i]) / 0.05, 0, 1);
+      if (draw >= 0.999) on = 1;
+      g.style.opacity = on * (1 - out);
+      g.querySelector("text").style.opacity = fade;
     });
-    // 3. le tracé se simplifie : une droite, un seul virage
+    // 4. le tracé se simplifie : une droite, un seul virage arrondi
     if (p >= morphStart) {
       M.route.style.opacity = 0;
-      var d = "", w = lerp(Math.max(6, 4 / M.k), 12 * M.T1.s, mt);
+      var d = "";
       for (var i = 0; i < M.real.length; i++) {
         var a = M.real[i], b = M.centerMapped[i];
         d += (i ? "L" : "M") + lerp(a[0], b[0], mt).toFixed(1) + " " + lerp(a[1], b[1], mt).toFixed(1);
       }
       M.morph.setAttribute("d", d);
-      M.morph.setAttribute("stroke-width", w);
-      M.morph.style.opacity = 1 - seg(p, 0.66, 0.74);
+      M.morph.style.strokeWidth = lerp(M.rw, 20 * M.T1.s, mt);
+      M.morph.style.opacity = 1 - seg(p, 0.78, 0.84);
     } else {
       M.route.style.opacity = 1;
       M.morph.setAttribute("d", "");
     }
-    // 4. il se double en deux voies : le symbole
-    var d1 = seg(p, 0.6, 0.73), d2 = seg(p, 0.64, 0.77);
+    // 5. il se double en deux voies : le symbole
+    var d1 = seg(p, 0.72, 0.82), d2 = seg(p, 0.75, 0.85);
     M.l1.style.strokeDashoffset = 1 - d1; M.l1.style.visibility = d1 > 0.001 ? "visible" : "hidden";
     M.l2.style.strokeDashoffset = 1 - d2; M.l2.style.visibility = d2 > 0.001 ? "visible" : "hidden";
-    // 5. le mot-symbole glisse à sa place
-    var q = seg(p, 0.82, 0.93);
+    // 6. « onze » glisse à sa place
+    var q = seg(p, 0.86, 0.97);
     var T = { s: lerp(M.T1.s, M.T2.s, q), x: lerp(M.T1.x, M.T2.x, q), y: lerp(M.T1.y, M.T2.y, q) };
     M.logo.setAttribute("transform", "translate(" + T.x.toFixed(2) + " " + T.y.toFixed(2) + ") scale(" + T.s.toFixed(4) + ")");
-    M.word.style.opacity = seg(p, 0.85, 0.95);
+    M.word.style.opacity = seg(p, 0.88, 0.98);
     M.word.setAttribute("transform", "translate(" + ((1 - q) * 90).toFixed(1) + " 0)");
     // légende et progression
-    var step = p < 0.25 ? 0 : p < 0.42 ? 1 : p < 0.6 ? 2 : p < 0.8 ? 3 : 4;
+    var step = p < 0.12 ? 0 : p < 0.40 ? 1 : p < 0.54 ? 2 : p < 0.71 ? 3 : p < 0.86 ? 4 : 5;
     if (step !== M.step) {
       M.step = step;
       M.caps.forEach(function (c, i) { c.classList.toggle("is-on", i === step); });
@@ -288,6 +282,31 @@
     });
   }
 
+  /* ---------- Zoom doux des mockups : 1,06 à 1 pendant l'entrée ---------- */
+  var zooms = Array.prototype.slice.call(document.querySelectorAll(".zoom > img"));
+  function updateZoom() {
+    var vh = window.innerHeight;
+    zooms.forEach(function (img) {
+      if (reduce) { img.style.setProperty("--z", 1); return; }
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      var t = clamp((vh - r.top) / (vh * 0.9), 0, 1);
+      img.style.setProperty("--z", (1.06 - 0.06 * ease(t)).toFixed(4));
+    });
+  }
+
+  /* ---------- Textes des schémas : jamais sous 12 px à l'écran ---------- */
+  function minText() {
+    document.querySelectorAll(".constr svg, .zone__fig svg").forEach(function (svg) {
+      var m = svg.getScreenCTM(); if (!m) return;
+      var sc = Math.sqrt(m.a * m.a + m.b * m.b); if (!sc) return;
+      svg.querySelectorAll("text").forEach(function (t) {
+        if (!t.dataset.fs) { t.style.fontSize = ""; t.dataset.fs = parseFloat(getComputedStyle(t).fontSize); }
+        t.style.fontSize = Math.max(+t.dataset.fs, 12.2 / sc) + "px";
+      });
+    });
+  }
+
   /* ---------- Boucle ---------- */
   var ticking = false;
   function frame() {
@@ -296,9 +315,10 @@
     updateThread();
     if (M) setMap(reduce ? 1 : mapProgress());
     updatePar();
+    updateZoom();
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  function relayout() { buildThread(); layoutMap(); frame(); }
+  function relayout() { minText(); buildThread(); layoutMap(); frame(); }
   window.addEventListener("scroll", onScroll, { passive: true });
   var rT;
   window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(relayout, 120); });

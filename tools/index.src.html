@@ -43,6 +43,17 @@
     <g fill="none" stroke-width="20" style="stroke:var(--tb)"><use href="#r1"/><use href="#r2"/><use href="#r3"/><use href="#r4"/></g>
     <g style="fill:var(--ts)"><circle cx="270" cy="54" r="17"/><circle cx="1188" cy="162" r="17"/><circle cx="594" cy="378" r="17"/><circle cx="162" cy="594" r="17"/><circle cx="1242" cy="594" r="17"/><circle cx="810" cy="594" r="17"/><circle cx="1134" cy="702" r="17"/></g>
   </symbol>
+  <symbol id="bande" viewBox="0 0 2916 324" preserveAspectRatio="xMidYMid slice">
+    <rect width="2916" height="324" style="fill:var(--tb)"/>
+    <g fill="none" stroke-width="88" style="stroke:var(--tv)">
+      <path id="b1" d="M-60,54H1782A54,54 0 0 1 1836,108A54,54 0 0 0 1890,162H2980"/>
+    </g>
+    <g fill="none" stroke-width="88" style="stroke:var(--tr)">
+      <path id="b2" d="M-60,162H1350A54,54 0 0 1 1404,216A54,54 0 0 0 1458,270H2980"/>
+    </g>
+    <g fill="none" stroke-width="20" style="stroke:var(--tb)"><use href="#b1"/><use href="#b2"/></g>
+    <g style="fill:var(--ts)"><circle cx="378" cy="162" r="17"/><circle cx="810" cy="162" r="17"/><circle cx="1242" cy="162" r="17"/><circle cx="1674" cy="270" r="17"/><circle cx="2106" cy="270" r="17"/><circle cx="2538" cy="270" r="17"/></g>
+  </symbol>
 </svg>
 
 <header class="bar" role="banner">
@@ -70,31 +81,30 @@
 
 <!-- ========== Accueil ========== -->
 <section class="hero on-dark" id="haut" aria-labelledby="h-hero">
-  <div class="hero__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
   <div class="wrap">
     <svg class="hero__logo" viewBox="0 0 703.35 171" style="--w:#FFFFFF" role="img" aria-label="Logo Onze"><use href="#lh"/></svg>
     <p class="label acc">Cahier de normes · version web</p>
     <h1 class="display" id="h-hero" style="margin-top:18px">On part ensemble.</h1>
     <p class="lede" style="margin-top:24px">Les règles de l'identité visuelle d'Onze, le covoiturage francophone du Nord de l'Ontario. Un seul fichier de référence pour toute personne qui utilise la marque.</p>
     <div class="hero__meta">
-      <span class="spec">Version 3.0 · décembre 2026</span>
+      <span class="spec">Version 4.0 · décembre 2026</span>
       <span class="spec">Projet UA3 · Image de marque · Collège La Cité</span>
       <span class="spec">Imed Amine Boulila</span>
     </div>
-    <div class="hero__scroll"><i></i>Fais défiler pour prendre la route</div>
   </div>
+  <div class="hero__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
 </section>
 
 <!-- ========== 01 Présentation ========== -->
 <section id="marque" data-ch="1" aria-labelledby="h-marque">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">01</span>
-      <span class="label">Présentation de la marque</span>
-      <h2 class="display" id="h-marque">Une route, deux voies.</h2>
-      <p class="lede">Qui est Onze, à qui elle parle et d'où vient son identité.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">01</span>
+      <span class="label rv" style="--d:1">Présentation de la marque</span>
+      <h2 class="display rv" style="--d:2" id="h-marque">Une route, deux voies.</h2>
+      <p class="lede rv" style="--d:3">Qui est Onze, à qui elle parle et d'où vient son identité.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
 
   <div class="block">
@@ -192,30 +202,28 @@
 <!-- ========== 02 Logo ========== -->
 <section id="logo" data-ch="2" aria-labelledby="h-logo">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">02</span>
-      <span class="label">Logo</span>
-      <h2 class="display" id="h-logo">La route 11 devenue signe.</h2>
-      <p class="lede">Fais défiler : la carte devient le symbole, puis le logo.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">02</span>
+      <span class="label rv" style="--d:1">Logo</span>
+      <h2 class="display rv" style="--d:2" id="h-logo">La route 11 devenue signe.</h2>
+      <p class="lede rv" style="--d:3">Fais défiler : la carte devient le symbole, puis le logo.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
 
   <!-- Animation au défilement : carte → route 11 → tracé réel → simplifié → doublé → logo -->
   <div class="mapanim" id="mapanim">
     <div class="mapanim__stage">
-      <svg class="mapanim__svg" viewBox="0 0 1033 833" role="img" aria-label="La route 11 sur la carte du Nord de l'Ontario se simplifie en une droite et un virage, se double en deux voies et devient le logo Onze.">
-        <defs><linearGradient id="ma-fade"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ma-mask" maskContentUnits="userSpaceOnUse"><rect width="1033" height="833" fill="url(#ma-fade)"/></mask></defs>
-        <image class="ma-map" mask="url(#ma-mask)" href="assets/anim/onze_map.webp" width="1033" height="833" preserveAspectRatio="none"/>
-        <path class="mapanim__glow ma-glow" pathLength="1" stroke-width="18" d="M140 110 L205 128 L280 155 L345 180 L400 196 L438 222 L470 265 L500 305 L535 352 L562 402 L592 450 L598 500 L588 545 L586 595 L604 646"/>
-        <path class="mapanim__route ma-route" pathLength="1" stroke-width="6" d="M140 110 L205 128 L280 155 L345 180 L400 196 L438 222 L470 265 L500 305 L535 352 L562 402 L592 450 L598 500 L588 545 L586 595 L604 646"/>
-        <path class="mapanim__route ma-morph" stroke-width="6" d=""/>
+      <svg class="mapanim__svg" viewBox="0 0 1504 806" preserveAspectRatio="xMidYMid meet" role="img" aria-label="La carte du Nord de l'Ontario : la route 11 se dessine de North Bay à Hearst, se simplifie en une droite et un virage, se double en deux voies et devient le logo Onze.">
+        <image class="ma-map" href="assets/anim/onze_map.webp" x="0" y="0" width="1504" height="806"/>
+        <path class="mapanim__route ma-route" pathLength="1" d="M869 706 L867.5 682.5 L860 676 L832.5 645 L832.5 630 L837.5 612.5 L833.5 592.5 L837.5 572.5 L832.5 545 L837.5 532.5 L846 520 L847.5 500 L830 485 L830 475 L832.5 445 L845 437.5 L842.5 425 L825 418.5 L822.5 402.5 L827.5 390 L830 365 L831 356 L815 354 L795 350 L780 354 L752.5 353 L737.5 340 L725 327.5 L720 307.5 L710 292.5 L700 282.5 L699 266 L677.5 266 L662.5 250 L650 237.5 L635 231 L600 229 L580 221 L560 212.5 L548 208 L527.5 197.5 L505 189 L477.5 180 L440 169 L414 163"/>
+        <path class="mapanim__route ma-morph" d=""/>
         <g class="ma-stops">
-          <g class="mapanim__stop"><circle cx="140" cy="110" r="9" stroke-width="3"/><text x="158" y="104">Hearst</text></g>
-          <g class="mapanim__stop"><circle cx="280" cy="155" r="9" stroke-width="3"/><text x="298" y="149">Kapuskasing</text></g>
-          <g class="mapanim__stop"><circle cx="438" cy="222" r="9" stroke-width="3"/><text x="456" y="216">Cochrane</text></g>
-          <g class="mapanim__stop"><circle cx="592" cy="450" r="9" stroke-width="3"/><text x="574" y="455" text-anchor="end">Temiskaming Shores</text></g>
-          <g class="mapanim__stop"><circle cx="604" cy="646" r="9" stroke-width="3"/><text x="586" y="651" text-anchor="end">North Bay</text></g>
+          <g class="mapanim__stop"><circle cx="869" cy="706" r="9"/><text x="847" y="714" text-anchor="end">North Bay</text></g>
+          <g class="mapanim__stop"><circle cx="846" cy="520" r="9"/><text x="824" y="528" text-anchor="end">Temiskaming Shores</text></g>
+          <g class="mapanim__stop"><circle cx="699" cy="266" r="9"/><text x="721" y="256" text-anchor="start">Cochrane</text></g>
+          <g class="mapanim__stop"><circle cx="548" cy="208" r="9"/><text x="562" y="186" text-anchor="start">Kapuskasing</text></g>
+          <g class="mapanim__stop"><circle cx="414" cy="163" r="9"/><text x="408" y="137" text-anchor="start">Hearst</text></g>
         </g>
         <g class="ma-logo">
           <path class="mapanim__lane ma-l1" pathLength="1" d="M0,17H76A80,80 0 0 1 156,97V171"/>
@@ -227,14 +235,15 @@
       <div class="mapanim__ui" aria-hidden="true">
         <span class="mapanim__n">01</span>
         <div class="mapanim__cap">
-          <p class="is-on">La route 11 relie Hearst à North Bay.</p>
-          <p>Le tracé réel et ses cinq arrêts.</p>
+          <p class="is-on">Le Nord de l'Ontario, de North Bay à Hearst.</p>
+          <p>La route 11 s'allume : cinq villes, un trajet.</p>
+          <p>La carte s'efface : il reste le tracé et ses arrêts.</p>
           <p>Simplifié : une droite, un seul virage arrondi.</p>
           <p>Doublé : deux voies, un conducteur et un passager.</p>
-          <p>Le mot-symbole s'ajoute : voici Onze.</p>
+          <p>Le mot-symbole glisse à sa place : voici Onze.</p>
         </div>
         <div class="mapanim__prog"><i></i></div>
-        <div class="mapanim__ticks"><span class="is-on">01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
+        <div class="mapanim__ticks"><span class="is-on">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
       </div>
     </div>
   </div>
@@ -361,6 +370,22 @@
 
   <div class="block">
     <div class="wrap">
+      <div class="head rv"><span class="label">Icône d'application</span><h3 class="t1">Le symbole, sur l'écran d'accueil.</h3><p class="lede">Une seule icône, en trois versions, de la boutique d'applications jusqu'aux réglages du téléphone.</p></div>
+      <div class="icons">
+        <figure class="shot rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/icone-versions.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Trois icônes Onze côte à côte : Balise, Nuit et blanche"></div><figcaption class="cap"><b>Trois versions</b><span>Balise (principale), Nuit (mode sombre), blanche (fonds Balise)</span></figcaption></figure>
+        <figure class="shot rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/icone-tailles.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="L'icône Onze en cinq tailles, de 1024 à 48 pixels"></div><figcaption class="cap"><b>Tailles</b><span>De 1024 px (boutique) à 48 px</span></figcaption></figure>
+        <div class="icons__grid">
+          <figure class="shot rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/icone-plaine.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Icône Onze au-dessus d'un lac gelé et d'une ligne de forêt"></div><figcaption class="cap"><b>Sur la plaine</b><span>Paysage neutre</span></figcaption></figure>
+          <figure class="shot rv" style="--d:1"><div class="ph nat zoom"><img src="assets/mockups/icone-neige-dessus.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Icône Onze posée sur une trame Neige"></div><figcaption class="cap"><b>Sur la trame</b><span>Trame Neige</span></figcaption></figure>
+          <figure class="shot rv" style="--d:2"><div class="ph nat zoom"><img src="assets/mockups/icone-neige.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Icône Onze posée dans la neige fraîche"></div><figcaption class="cap"><b>Dans la neige</b><span>Ombre douce</span></figcaption></figure>
+          <figure class="shot rv" style="--d:3"><div class="ph nat zoom"><img src="assets/mockups/icone-nuit.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Icône Onze sur une trame Nuit avec la route Balise"></div><figcaption class="cap"><b>Sur Nuit</b><span>Trame Nuit et Balise</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap">
       <div class="head rv"><span class="label">Arrière-plans permis</span><h3 class="t1">Le bon logo pour chaque fond.</h3></div>
       <div class="backs">
         <figure class="back rv" style="--d:0;background:var(--neige);box-shadow:inset 0 0 0 1px rgba(16,20,38,.1)"><svg class="back__logo" viewBox="0 0 703.35 171" role="img" aria-label="Logo couleur sur Neige"><use href="#lh"/></svg><figcaption class="back__tag">Neige · couleur</figcaption></figure>
@@ -370,7 +395,6 @@
         <figure class="back rv" style="--d:1;background:var(--balise)"><svg class="back__logo" viewBox="0 0 703.35 171" style="--s:#FFFFFF" role="img" aria-label="Symbole blanc et mot Nuit sur Balise"><use href="#lh"/></svg><figcaption class="back__tag">Balise · symbole blanc, mot Nuit</figcaption></figure>
         <figure class="back rv" style="--d:2;background:var(--phare)"><svg class="back__logo" viewBox="0 0 703.35 171" style="--s:#101426" role="img" aria-label="Logo une teinte Nuit sur Phare"><use href="#lh"/></svg><figcaption class="back__tag">Phare · une teinte Nuit</figcaption></figure>
         <figure class="back rv tm-neige" style="--d:0"><div class="back__trame" aria-hidden="true"><svg><use href="#trame"/></svg></div><div class="back__plate"><svg viewBox="0 0 703.35 171" role="img" aria-label="Logo sur plaque Neige posée sur la trame"><use href="#lh"/></svg></div><figcaption class="back__tag">Trame · plaque Neige</figcaption></figure>
-        <figure class="back rv" style="--d:1"><img src="assets/photos/parebrise2.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Pare-brise enneigé dans une rue résidentielle"><div class="back__plate"><svg viewBox="0 0 703.35 171" role="img" aria-label="Logo sur plaque Neige posée sur une photo chargée"><use href="#lh"/></svg></div><figcaption class="back__tag">Photo chargée · plaque Neige</figcaption></figure>
         <figure class="back rv" style="--d:2"><img src="assets/photos/route.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Route enneigée à travers la forêt du Nord"><div class="back__veil"></div><svg class="back__logo" viewBox="0 0 703.35 171" style="--s:#FFFFFF;--w:#FFFFFF" role="img" aria-label="Logo blanc sur photo avec voile Nuit à 55 %"><use href="#lh"/></svg><figcaption class="back__tag">Photo · voile Nuit 55 %, logo blanc</figcaption></figure>
       </div>
     </div>
@@ -380,13 +404,13 @@
 <!-- ========== 03 Palette ========== -->
 <section id="couleurs" data-ch="3" aria-labelledby="h-couleurs">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">03</span>
-      <span class="label">Palette</span>
-      <h2 class="display" id="h-couleurs">Chaud sur la neige, calme à l'écran.</h2>
-      <p class="lede">Deux couleurs principales, trois secondaires. Clique sur un code pour le copier.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">03</span>
+      <span class="label rv" style="--d:1">Palette</span>
+      <h2 class="display rv" style="--d:2" id="h-couleurs">Chaud sur la neige, calme à l'écran.</h2>
+      <p class="lede rv" style="--d:3">Deux couleurs principales, trois secondaires. Clique sur un code pour le copier.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block">
     <div class="wrap">
@@ -401,7 +425,7 @@
       <div class="prop">
         <div class="head rv" style="margin-bottom:0"><span class="label">Proportions</span><h3 class="t1">Beaucoup de neige, un peu de feu.</h3><p class="lede">Trop d'orange fatigue l'œil : la Balise reste un accent.</p></div>
         <div class="prop__bar" data-prop role="img" aria-label="Proportions : Neige 46 %, Nuit 24 %, Balise 18 %, Brume 7 %, Phare 5 %">
-          <div style="--w:46%;--d:0;background:#F4F3EE;box-shadow:inset 0 0 0 1px rgba(16,20,38,.1)"></div>
+          <div style="--w:46%;--d:0;background:#F4F3EE;box-shadow:inset 0 0 0 1px #E2E0D7"></div>
           <div style="--w:24%;--d:1;background:#101426"></div>
           <div style="--w:18%;--d:2;background:#F2501E"></div>
           <div style="--w:7%;--d:3;background:#E2E0D7"></div>
@@ -428,16 +452,16 @@
 <!-- ========== 04 Typographie ========== -->
 <section id="typographie" data-ch="4" aria-labelledby="h-typographie">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">04</span>
-      <span class="label">Typographie</span>
-      <h2 class="display" id="h-typographie">Deux familles, des rôles clairs.</h2>
-      <p class="lede">Outfit pour les titres, Inter pour tout le reste. Gratuites, sur Google Fonts.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">04</span>
+      <span class="label rv" style="--d:1">Typographie</span>
+      <h2 class="display rv" style="--d:2" id="h-typographie">Deux familles, des rôles clairs.</h2>
+      <p class="lede rv" style="--d:3">Outfit pour les titres, Inter pour tout le reste. Gratuites, sur Google Fonts.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block">
-    <div class="wrap">
+    <div class="wrap fonts2">
       <div class="font rv" style="background:var(--nuit);color:var(--blanc)">
         <div>
           <p class="font__aa f-outfit" style="font-weight:600" aria-hidden="true">Aa</p>
@@ -452,7 +476,7 @@
         </div>
         <p class="font__abc f-outfit" style="font-weight:500">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 àâçéèêëîïôûù « » : ; ? !</p>
       </div>
-      <div class="font rv" style="background:var(--blanc)">
+      <div class="font rv" style="--d:1;background:var(--blanc)">
         <div>
           <p class="font__aa f-inter" style="font-weight:500" aria-hidden="true">Aa</p>
         </div>
@@ -494,13 +518,13 @@
 <!-- ========== 05 Éléments graphiques ========== -->
 <section id="elements" data-ch="5" aria-labelledby="h-elements">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">05</span>
-      <span class="label">Éléments graphiques</span>
-      <h2 class="display" id="h-elements">Des routes qui se croisent.</h2>
-      <p class="lede">La trame, la ligne d'arrêts et la pastille : trois éléments tirés du symbole.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">05</span>
+      <span class="label rv" style="--d:1">Éléments graphiques</span>
+      <h2 class="display rv" style="--d:2" id="h-elements">Des routes qui se croisent.</h2>
+      <p class="lede rv" style="--d:3">La trame, la ligne d'arrêts et la pastille : trois éléments tirés du symbole.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block">
     <div class="wrap">
@@ -556,6 +580,7 @@
           <p class="spec">Ø <b>120 · 72 · 40 · 24 px</b> · symbole <b>52 %</b> · petite taille sous 32 px</p>
         </div>
       </div>
+      <div class="wide-shot"><figure class="shot rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/pastilles.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Six pastilles Onze rondes, en Balise, Nuit, Phare et Neige, autour de la promesse On part ensemble"></div><figcaption class="cap"><b>Pastilles</b><span>Balise, Nuit, Phare et Neige, texte en couronne</span></figcaption></figure></div>
     </div>
   </div>
 </section>
@@ -563,19 +588,19 @@
 <!-- ========== 06 Imagerie ========== -->
 <section id="imagerie" data-ch="6" aria-labelledby="h-imagerie">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">06</span>
-      <span class="label">Imagerie</span>
-      <h2 class="display" id="h-imagerie">Le Nord, tel qu'il est.</h2>
-      <p class="lede">Des routes, des villages et des gens d'ici, en lumière naturelle.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">06</span>
+      <span class="label rv" style="--d:1">Imagerie</span>
+      <h2 class="display rv" style="--d:2" id="h-imagerie">Le Nord, tel qu'il est.</h2>
+      <p class="lede rv" style="--d:3">Des routes, des villages et des gens d'ici, en lumière naturelle.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block">
     <div class="wrap">
       <div class="photo-lead">
-        <figure class="ph par rv" style="aspect-ratio:16/10"><img src="assets/photos/route.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Route enneigée qui serpente à travers la forêt du Nord, sous un ciel couvert"><div class="thirds" aria-hidden="true"></div><figcaption>Cadrage : horizon au tiers supérieur, la route guide l'œil</figcaption></figure>
-        <figure class="ph rv" style="--d:1;aspect-ratio:auto;min-height:320px"><img src="assets/photos/route.webp" width="1376" height="768" loading="lazy" decoding="async" alt="La même route avec un voile Nuit et le message de la marque" style="position:absolute;inset:0"><div class="ph__over"><svg viewBox="0 0 703.35 171" style="--s:#FFFFFF;--w:#FFFFFF;width:120px" aria-hidden="true"><use href="#lh"/></svg><p>On part ensemble.</p><span class="spec" style="color:#fff">Texte sur photo : voile Nuit <b style="color:#fff">55 %</b> minimum</span></div></figure>
+        <figure class="ph par rv" style="aspect-ratio:16/9"><img src="assets/photos/route.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Route enneigée qui serpente à travers la forêt du Nord, sous un ciel couvert"><div class="thirds" aria-hidden="true"></div><figcaption>Cadrage : horizon au tiers supérieur, la route guide l'œil</figcaption></figure>
+        <figure class="ph rv" style="--d:1;aspect-ratio:auto;min-height:280px"><img src="assets/photos/route.webp" width="1376" height="768" loading="lazy" decoding="async" alt="La même route avec un voile Nuit et le message de la marque" style="position:absolute;inset:0"><div class="ph__over"><svg viewBox="0 0 703.35 171" style="--s:#FFFFFF;--w:#FFFFFF;width:120px" aria-hidden="true"><use href="#lh"/></svg><p>On part ensemble.</p><span class="spec" style="color:#fff">Texte sur photo : voile Nuit <b style="color:#fff">55 %</b> minimum</span></div></figure>
       </div>
       <div class="dirs">
         <div class="dir rv" style="--d:0"><i>Style</i><b>Documentaire</b><p>Des scènes vraies, prises sur le vif. Pas de poses de studio.</p></div>
@@ -605,13 +630,13 @@
 <!-- ========== 07 À faire / à ne pas faire ========== -->
 <section id="regles" data-ch="7" aria-labelledby="h-regles">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">07</span>
-      <span class="label">À faire et à ne pas faire</span>
-      <h2 class="display" id="h-regles">Protéger la route.</h2>
-      <p class="lede">Ce qui garde la marque reconnaissable, et ce qui la casse.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">07</span>
+      <span class="label rv" style="--d:1">À faire et à ne pas faire</span>
+      <h2 class="display rv" style="--d:2" id="h-regles">Protéger la route.</h2>
+      <p class="lede rv" style="--d:3">Ce qui garde la marque reconnaissable, et ce qui la casse.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block">
     <div class="wrap">
@@ -634,7 +659,7 @@
         <figure class="rule dont rv" style="--d:3"><div class="rule__art"><span class="x mark" aria-hidden="true">✕</span><svg viewBox="-4 -4 711.35 179" role="img" aria-label="Exemple incorrect : logo en contour"><use href="#ps" fill="none" stroke="#F2501E" stroke-width="4"/><use href="#pw" x="227" y="54" fill="none" stroke="#101426" stroke-width="4"/></svg></div><figcaption class="rule__txt"><b>Contour</b><p>Le logo est toujours plein.</p></figcaption></figure>
         <figure class="rule dont rv"><div class="rule__art"><span class="x mark" aria-hidden="true">✕</span><svg viewBox="0 0 703.35 171" style="filter:drop-shadow(6px 8px 4px rgba(16,20,38,.45)) drop-shadow(0 0 10px rgba(255,196,46,.9))" role="img" aria-label="Exemple incorrect : logo avec ombre et lueur"><defs><linearGradient id="bad-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFC42E"/><stop offset="1" stop-color="#F2501E"/></linearGradient></defs><use href="#ps" fill="url(#bad-g)"/><use href="#pw" x="227" y="54" fill="#101426"/></svg></div><figcaption class="rule__txt"><b>Effets</b><p>Ni ombre, ni dégradé, ni relief, ni lueur.</p></figcaption></figure>
         <figure class="rule dont rv" style="--d:1"><div class="rule__art"><span class="x mark" aria-hidden="true">✕</span><svg viewBox="0 0 803.35 171" role="img" aria-label="Exemple incorrect : espacement entre symbole et mot modifié"><use href="#ps" fill="#F2501E"/><use href="#pw" x="327" y="54" fill="#101426"/></svg></div><figcaption class="rule__txt"><b>Espacement</b><p>L'écart symbole – mot est fixe : 54 u.</p></figcaption></figure>
-        <figure class="rule dont rv" style="--d:2"><div class="rule__art"><img src="assets/photos/parebrise2.webp" width="1600" height="893" loading="lazy" decoding="async" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="x mark" aria-hidden="true">✕</span><svg viewBox="0 0 703.35 171" style="position:relative" role="img" aria-label="Exemple incorrect : logo posé directement sur une photo chargée"><use href="#lh"/></svg></div><figcaption class="rule__txt"><b>Fond chargé</b><p>Sur une photo chargée, toujours une plaque unie.</p></figcaption></figure>
+        <figure class="rule dont rv" style="--d:2"><div class="rule__art" style="background:repeating-linear-gradient(135deg,#F2501E 0 16px,#FFC42E 16px 32px)"><span class="x mark" aria-hidden="true">✕</span><svg viewBox="0 0 703.35 171" style="position:relative" role="img" aria-label="Exemple incorrect : logo posé directement sur un fond rayé Balise et Phare"><use href="#lh"/></svg></div><figcaption class="rule__txt"><b>Fond chargé</b><p>Sur un fond chargé, toujours une plaque unie.</p></figcaption></figure>
         <figure class="rule dont rv" style="--d:3"><div class="rule__art"><span class="x mark" aria-hidden="true">✕</span><svg viewBox="0 0 703.35 171" style="opacity:.35" role="img" aria-label="Exemple incorrect : logo transparent"><use href="#lh"/></svg></div><figcaption class="rule__txt"><b>Transparence</b><p>Pas d'opacité réduite sur le logo.</p></figcaption></figure>
         <figure class="rule dont rv tm-neige"><div class="rule__art"><svg style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><use href="#trame"/></svg><span class="x mark" aria-hidden="true">✕</span><svg viewBox="0 0 703.35 171" style="position:relative" role="img" aria-label="Exemple incorrect : logo posé sur les voies de la trame"><use href="#lh"/></svg></div><figcaption class="rule__txt"><b>Logo sur les voies</b><p>La trame ne passe jamais sous le logo sans plaque.</p></figcaption></figure>
         <figure class="rule dont rv" style="--d:1;--tb:#DDEFE6;--tv:#9BD3B8;--tr:#6B3FA0;--ts:#2E9E6B"><div class="rule__art"><svg style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Exemple incorrect : trame recolorée en vert et violet"><use href="#trame"/></svg><span class="x mark" aria-hidden="true">✕</span></div><figcaption class="rule__txt"><b>Recolorer la trame</b><p>Uniquement les six ambiances de la section 05.</p></figcaption></figure>
@@ -648,13 +673,13 @@
 <!-- ========== 08 Applications ========== -->
 <section id="applications" data-ch="8" aria-labelledby="h-applications">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">08</span>
-      <span class="label">Applications</span>
-      <h2 class="display" id="h-applications">La marque en situation.</h2>
-      <p class="lede">Carte, papier à en-tête, affiche et vignette : les fichiers à plat, leurs marges et leurs mesures.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">08</span>
+      <span class="label rv" style="--d:1">Applications</span>
+      <h2 class="display rv" style="--d:2" id="h-applications">La marque en situation.</h2>
+      <p class="lede rv" style="--d:3">Carte, papier à en-tête, affiche et vignette : les fichiers à plat, leurs marges et leurs mesures.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block">
     <div class="wrap">
@@ -666,10 +691,6 @@
             <div><div class="sheet" style="aspect-ratio:252/144"><!--@inline assets/papeterie/onze-carte-recto.svg|Carte professionnelle, recto : logo, Imed Amine Boulila, directeur général, coordonnées--><span class="sheet__m" style="inset:12.5% 7.14%"></span></div><div class="sheet__tag"><span class="spec"><b>Recto</b></span><span class="spec">3,5 × 2 po</span></div></div>
             <div><div class="sheet" style="aspect-ratio:252/144"><!--@inline assets/papeterie/onze-carte-verso.svg|Carte professionnelle, verso : trame Balise et promesse On part ensemble--><span class="sheet__m" style="inset:12.5% 7.14%;--mc:#101426"></span></div><div class="sheet__tag"><span class="spec"><b>Verso</b></span><span class="spec">Trame à fond perdu</span></div></div>
           </div>
-        </div>
-        <div class="app-photos">
-          <figure class="ph par rv"><img src="assets/photos/cartes-onze.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Cartes professionnelles Onze, recto et verso, posées sur une pierre claire"><figcaption>Recto et verso, couché mat 16 pt</figcaption></figure>
-          <figure class="ph par rv" style="--d:1"><img src="assets/mockups/carte.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Carte professionnelle Onze et son verso orange sur une surface de pierre"><figcaption>En situation</figcaption></figure>
         </div>
         <div class="specs rv"><table>
           <tr><th scope="row">Format</th><td>3,5 × 2 po (88,9 × 50,8 mm)</td></tr>
@@ -689,16 +710,7 @@
             <div><div class="sheet" style="aspect-ratio:684/297"><!--@inline assets/papeterie/onze-enveloppe.svg|Enveloppe Onze no 10--><span class="sheet__m" style="inset:12.12% 5.26%"></span></div><div class="sheet__tag"><span class="spec"><b>Enveloppe n° 10</b></span><span class="spec">9,5 × 4,125 po</span></div></div>
           </div>
         </div>
-        <div class="app-photos app-photos--one">
-          <figure class="scene scene--neige rv" style="padding:clamp(20px,4vw,56px)">
-            <div class="desk" role="img" aria-label="Enveloppe, lettre et cartes professionnelles Onze posées sur un bureau">
-              <div class="desk__let"><img src="assets/rendu/entete.webp" width="1224" height="1584" loading="lazy" decoding="async" alt=""></div>
-              <div class="desk__env"><img src="assets/rendu/enveloppe.webp" width="1368" height="594" loading="lazy" decoding="async" alt=""></div>
-              <div class="desk__card"><img src="assets/rendu/carte-verso.webp" width="1008" height="576" loading="lazy" decoding="async" alt=""></div>
-              <div class="desk__card2"><img src="assets/rendu/carte-recto.webp" width="1008" height="576" loading="lazy" decoding="async" alt=""></div>
-            </div>
-          </figure>
-        </div>
+        <div class="side-shot"><figure class="shot rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/papeterie-plat.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Papier à en-tête, enveloppe, cartes et pastilles Onze posés à plat"></div><figcaption class="cap"><b>Papeterie à plat</b><span>Lettre, enveloppe, carte et pastilles</span></figcaption></figure></div>
         <div class="specs rv"><table>
           <tr><th scope="row">Format</th><td>Lettre US, 8,5 × 11 po</td></tr>
           <tr><th scope="row">Marges</th><td>54 pt (19,1 mm) sur les quatre côtés</td></tr>
@@ -717,9 +729,9 @@
             <div><div class="sheet" style="aspect-ratio:792/1224"><!--@inline assets/papeterie/onze-affiche-une-teinte.svg|Affiche Onze version une teinte--><span class="sheet__m" style="inset:4.9% 7.58%"></span></div><div class="sheet__tag"><span class="spec"><b>Une teinte</b></span><span class="spec">Photocopie noir et blanc</span></div></div>
           </div>
         </div>
-        <div class="app-photos">
-          <figure class="ph par rv"><img src="assets/mockups/abribus.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Affiche Onze dans un abribus enneigé, au centre d'un village du Nord"><figcaption>Abribus</figcaption></figure>
-          <figure class="ph par rv" style="--d:1"><img src="assets/photos/babillard-onze.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Babillard de liège d'un collège avec l'affiche Onze version Nuit et de petits avis Onze"><figcaption>Babillard du collège</figcaption></figure>
+        <div class="app-photos app-photos--shots">
+          <figure class="shot rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/abribus.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Affiche Onze version Balise dans un abribus enneigé, au centre d'un village"></div><figcaption class="cap"><b>Abribus</b><span>Version Balise</span></figcaption></figure>
+          <figure class="shot rv" style="--d:1"><div class="ph nat zoom"><img src="assets/mockups/babillard.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Babillard de liège d'un collège avec l'affiche Onze et de petits avis Onze, corridor flou derrière"></div><figcaption class="cap"><b>Babillard</b><span>Affiche et avis</span></figcaption></figure>
         </div>
         <div class="specs rv"><table>
           <tr><th scope="row">Format</th><td>11 × 17 po (tabloïd)</td></tr>
@@ -735,10 +747,7 @@
         <div class="flat rv">
           <div style="width:min(100%,320px)"><div class="sheet sheet--round" style="aspect-ratio:1"><!--@inline assets/papeterie/onze-vignette-pare-brise.svg|Vignette de pare-brise Onze : symbole blanc sur Balise, Conducteur vérifié--><span class="sheet__m" style="inset:4.63%"></span></div><div class="sheet__tag"><span class="spec"><b>Ø 3 po</b></span><span class="spec">Symbole 25,6 mm (42 %)</span></div></div>
         </div>
-        <div class="app-photos">
-          <figure class="ph par rv"><img src="assets/mockups/vignette.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Vignette Onze ronde dans le coin du pare-brise d'une voiture enneigée"><figcaption>Côté conducteur, à l'intérieur</figcaption></figure>
-          <figure class="ph par rv" style="--d:1"><img src="assets/photos/parebrise-onze.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Vignette Onze vue de près sur un pare-brise givré"><figcaption>Vue rapprochée</figcaption></figure>
-        </div>
+        <div class="side-shot"><figure class="shot rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/vignette.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Vignette Onze ronde collée dans le coin du pare-brise, vue de l'intérieur"></div><figcaption class="cap"><b>Vignette</b><span>Côté conducteur, à l'intérieur</span></figcaption></figure></div>
         <div class="specs rv"><table>
           <tr><th scope="row">Format</th><td>Rond, Ø 3 po (76,2 mm)</td></tr>
           <tr><th scope="row">Support</th><td>Vinyle statique, impression face collée</td></tr>
@@ -754,45 +763,29 @@
 <!-- ========== 09 Mockups ========== -->
 <section id="mockups" data-ch="9" aria-labelledby="h-mockups">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">09</span>
-      <span class="label">Mockups</span>
-      <h2 class="display" id="h-mockups">Onze, sur la route.</h2>
-      <p class="lede">La marque appliquée, de l'écran du téléphone au panneau d'autoroute.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">09</span>
+      <span class="label rv" style="--d:1">Mockups</span>
+      <h2 class="display rv" style="--d:2" id="h-mockups">Onze, sur la route.</h2>
+      <p class="lede rv" style="--d:3">La marque appliquée, de l'écran du téléphone au panneau d'autoroute.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block">
     <div class="wrap">
       <div class="mk">
-        <figure class="rv"><div class="ph par" style="aspect-ratio:16/8"><img src="assets/mockups/panneau.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Panneau publicitaire Onze au bord d'une route enneigée du Nord"></div><figcaption class="cap"><b>Panneau routier</b><span>Inversée sur Nuit, promesse en Balise</span></figcaption></figure>
-
-        <figure class="rv"><div class="scene scene--neige">
-          <div class="phones">
-            <!--@part phone-home-->
-            <!--@part phone-results-->
-            <!--@part phone-trip-->
-            <!--@part phone-conf-->
-          </div>
-        </div><figcaption class="cap"><b>Application</b><span>Accueil, résultats, détail d'un trajet, confirmation</span></figcaption></figure>
-
-        <figure class="s7 rv"><div class="ph par"><img src="assets/mockups/application.webp" width="1600" height="873" loading="lazy" decoding="async" alt="Main gantée qui tient un téléphone avec l'application Onze, dans une rue de village enneigée"></div><figcaption class="cap"><b>L'application dehors</b><span>Écran d'accueil</span></figcaption></figure>
-        <figure class="s5 rv" style="--d:1"><div class="ph par" style="aspect-ratio:auto;height:100%;min-height:300px"><img src="assets/photos/telephone-onze.webp" width="1408" height="768" loading="lazy" decoding="async" alt="Téléphone qui affiche le détail d'un trajet Onze avec la ligne d'arrêts" style="position:absolute;inset:0;object-position:72% 50%"></div><figcaption class="cap"><b>Détail d'un trajet</b><span>Ligne d'arrêts</span></figcaption></figure>
-
-        <figure class="rv"><div class="scene scene--nuit"><!--@part laptop--></div><figcaption class="cap"><b>Site web</b><span>Onze.ca sur un portable</span></figcaption></figure>
-
-        <figure class="s5 rv"><div class="ph par" style="aspect-ratio:auto;height:100%;min-height:300px"><img src="assets/mockups/arret.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Panneau d'arrêt Onze planté au bord d'une route qui traverse la forêt enneigée" style="position:absolute;inset:0;object-position:88% 50%"></div><figcaption class="cap"><b>Arrêt de covoiturage</b><span>Symbole blanc sur Balise</span></figcaption></figure>
-        <figure class="s7 rv" style="--d:1"><div class="scene scene--balise"><!--@part home--></div><figcaption class="cap"><b>Écran d'accueil</b><span>Icône d'application</span></figcaption></figure>
-
-        <figure class="rv"><div class="scene scene--neige"><!--@part insta--></div><figcaption class="cap"><b>Instagram</b><span>Grille de 9 publications</span></figcaption></figure>
-
-        <figure class="s6 rv"><div class="ph par"><img src="assets/mockups/affiches.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Affiche Onze et petits avis Onze sur le babillard d'un corridor de collège"></div><figcaption class="cap"><b>Corridor du collège</b><span>Affiche Balise</span></figcaption></figure>
-        <figure class="s6 rv" style="--d:1"><div class="ph par"><img src="assets/mockups/paysage.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Icône Onze au-dessus d'une route enneigée qui traverse la forêt"></div><figcaption class="cap"><b>Campagne numérique</b><span>Icône sur paysage</span></figcaption></figure>
-
-        <figure class="s7 rv"><div class="scene scene--neige" style="height:100%"><!--@part mail--></div><figcaption class="cap"><b>Signature courriel</b><span>Inter, symbole sur Balise, ligne d'arrêts</span></figcaption></figure>
-        <figure class="s5 rv" style="--d:1"><div class="scene scene--nuit" style="height:100%"><!--@part pins--></div><figcaption class="cap"><b>Épinglettes</b><span>La pastille, Ø 38 mm et 25 mm</span></figcaption></figure>
-
-        <figure class="rv"><div class="ph par" style="aspect-ratio:16/8"><img src="assets/mockups/objets.webp" width="1600" height="893" loading="lazy" decoding="async" alt="T-shirt Nuit, sac Neige, tuque orange et gourde noire aux couleurs d'Onze, en vue à plat"></div><figcaption class="cap"><b>Objets de marque</b><span>T-shirt, sac, tuque, gourde</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/panneau.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Panneau publicitaire Onze Nuit au bord de la route 11 enneigée"></div><figcaption class="cap"><b>Panneau routier</b><span>Route 11</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:1"><div class="ph nat zoom"><img src="assets/mockups/arret.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Panneau d'arrêt Onze au bord d'une route qui traverse la forêt enneigée"></div><figcaption class="cap"><b>Arrêt de covoiturage</b><span>Point de rencontre</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/onze-site-portable.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Ordinateur portable ouvert sur le site Onze.ca, devant une fenêtre donnant sur une rue enneigée"></div><figcaption class="cap"><b>Onze.ca</b><span>Sur un portable</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:1"><div class="ph nat zoom"><img src="assets/mockups/application.webp" width="1600" height="873" loading="lazy" decoding="async" alt="Main gantée qui tient un téléphone avec l'application Onze, dans une rue de village enneigée"></div><figcaption class="cap"><b>L'application</b><span>Écran d'accueil</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/app-hiver.webp" width="1800" height="982" loading="lazy" decoding="async" alt="Téléphone avec l'application Onze tenu par une main gantée dans une rue d'hiver"></div><figcaption class="cap"><b>L'application dehors</b><span>En hiver, d'une main</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:1"><div class="ph nat zoom"><img src="assets/mockups/ecran-verrouille.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Écran verrouillé d'un téléphone avec trois notifications Onze"></div><figcaption class="cap"><b>Notifications</b><span>Écran verrouillé</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/billet-trajet.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Billet de trajet Onze Hearst – North Bay dans le portefeuille du téléphone, avec code QR"></div><figcaption class="cap"><b>Le billet de trajet</b><span>Portefeuille du téléphone</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:1"><div class="ph nat zoom"><img src="assets/mockups/page-boutique.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Page de l'application Onze dans la boutique d'applications, sur fond de trame Balise"></div><figcaption class="cap"><b>Dans la boutique d'applications</b><span>Fiche de l'application</span></figcaption></figure>
+        <figure class="shot s6 rv" style="--d:0"><div class="ph nat zoom"><img src="assets/mockups/onze-tuque.webp" width="1376" height="768" loading="lazy" decoding="async" alt="Tuque noire brodée du logo Onze blanc, posée sur une table de bois avec des clés et des gants"></div><figcaption class="cap"><b>Tuque brodée</b><span>Logo blanc sur noir</span></figcaption></figure>
+        <figure class="s6 rv" style="--d:1"><div class="scene scene--nuit scene--fill"><!--@part pins--></div><figcaption class="cap"><b>Épinglettes</b><span>La pastille, Ø 38 mm et 25 mm</span></figcaption></figure>
+        <figure class="s6 rv"><div class="scene scene--neige scene--fill"><!--@part insta--></div><figcaption class="cap"><b>Instagram</b><span>Grille de 9 publications</span></figcaption></figure>
+        <figure class="s6 rv" style="--d:1"><div class="scene scene--neige scene--fill"><!--@part mail--></div><figcaption class="cap"><b>Signature courriel</b><span>Inter, symbole sur Balise, ligne d'arrêts</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -801,13 +794,13 @@
 <!-- ========== 10 Téléchargements ========== -->
 <section id="telechargements" data-ch="10" class="on-dark" aria-labelledby="h-dl">
   <div class="opener" data-stop>
-    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#trame"/></svg></div>
     <div class="wrap">
-      <span class="opener__num" aria-hidden="true">10</span>
-      <span class="label">Téléchargements</span>
-      <h2 class="display" id="h-dl">Les fichiers officiels.</h2>
-      <p class="lede">Une seule source : toujours ces fichiers, jamais une capture d'écran.</p>
+      <span class="opener__num rv" style="--d:0" aria-hidden="true">10</span>
+      <span class="label rv" style="--d:1">Téléchargements</span>
+      <h2 class="display rv" style="--d:2" id="h-dl">Les fichiers officiels.</h2>
+      <p class="lede rv" style="--d:3">Une seule source : toujours ces fichiers, jamais une capture d'écran.</p>
     </div>
+    <div class="opener__trame tm-nuitb" aria-hidden="true"><svg><use href="#bande"/></svg></div>
   </div>
   <div class="block" style="padding-top:0">
     <div class="wrap">
@@ -829,10 +822,10 @@
   </div>
   <footer class="foot">
     <div class="wrap">
-      <p class="display rv" style="font-size:clamp(40px,7vw,104px)">On part <span class="acc">ensemble.</span></p>
+      <p class="display rv" style="font-size:clamp(40px,5.4vw,80px)">On part <span class="acc">ensemble.</span></p>
       <div class="foot__row">
         <svg viewBox="0 0 703.35 171" style="--w:#FFFFFF" role="img" aria-label="Onze"><use href="#lh"/></svg>
-        <p class="spec">Cahier de normes Onze · version 3.0 · décembre 2026<br>Imed Amine Boulila · UA3, Image de marque · Collège La Cité</p>
+        <p class="spec">Cahier de normes Onze · version 4.0 · décembre 2026<br>Imed Amine Boulila · UA3, Image de marque · Collège La Cité</p>
       </div>
     </div>
   </footer>

@@ -1,5 +1,5 @@
 // Vérification : erreurs console, débordement horizontal, images manquantes, captures de haut en bas,
-// animation carte → logo à 0, 25, 50, 75 et 100 %. Usage : node tools/qa.js [url] [dossier]
+// textes sous 12 px hors mockups, hauteur de page, animation carte → logo de 0 à 100 % par pas de 20 %. Usage : node tools/qa.js [url] [dossier]
 const { chromium } = require('playwright');
 const url = process.argv[2] || 'http://localhost:8000/';
 const out = process.argv[3] || 'tools/tmp/qa';
@@ -32,16 +32,28 @@ require('fs').mkdirSync(out, { recursive: true });
       });
       const broken = [...document.images].filter(im => im.complete && im.naturalWidth === 0).map(im => im.src);
       const fonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight);
-      return { scrollW: de.scrollWidth, clientW: de.clientWidth, over: over.slice(0, 15), broken, fonts: [...new Set(fonts)] };
+      // textes visibles sous 12 px, hors mockups (scènes, papeterie à plat, icônes de téléchargement)
+      const small = [];
+      document.querySelectorAll('body *').forEach(el => {
+        if (el.closest('.scene, .sheet, .dl__ic, .phone')) return;
+        const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        if (!own) return;
+        const r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+        const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') return;
+        let fs = parseFloat(cs.fontSize);
+        if (el instanceof SVGElement) { const m = el.getScreenCTM(); if (m) fs *= Math.hypot(m.a, m.b); }
+        if (fs < 11.95) small.push((el.className.baseVal ?? el.className) + ' «' + el.textContent.trim().slice(0, 24) + '» ' + fs.toFixed(1));
+      });
+      return { height: de.scrollHeight, scrollW: de.scrollWidth, clientW: de.clientWidth, over: over.slice(0, 15), broken, small: small.slice(0, 20), fonts: [...new Set(fonts)] };
     });
     console.log(w, JSON.stringify(info), errs.slice(0, 10));
     if (shots) {
       // animation carte → logo
       const t = await p.evaluate(() => { const el = document.getElementById('mapanim'); return { top: el.offsetTop, h: el.offsetHeight }; });
-      for (const f of [0, .25, .5, .75, 1]) {
+      for (const f of [0, .2, .4, .6, .8, 1]) {
         await p.evaluate(y => window.scrollTo(0, y), Math.round(t.top + f * (t.h - h)));
         await p.waitForTimeout(500);
-        await p.screenshot({ path: `${out}/${w}-anim-${f * 100}.jpg`, quality: 70 });
+        await p.screenshot({ path: `${out}/${w}-anim-${Math.round(f * 100)}.jpg`, quality: 70 });
       }
     }
     await p.close();
