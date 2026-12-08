@@ -245,39 +245,19 @@
   </div>
 
   <!-- Animation au défilement : carte → route 11 → tracé réel → simplifié → doublé → logo -->
-  <div class="mapanim" id="mapanim">
-    <div class="mapanim__stage">
-      <svg class="mapanim__svg" viewBox="0 0 1504 806" preserveAspectRatio="xMidYMid meet" role="img" aria-label="La carte du Nord de l’Ontario : la route 11 se dessine de North Bay à Hearst, se simplifie en une droite et un virage, se double en deux voies et devient le logo Onze.">
-        <image class="ma-map" href="assets/anim/onze_map_v2.webp" x="0" y="0" width="1504" height="806"/>
-        <path class="mapanim__route ma-route" pathLength="1" d="M869.0 706.0 L869.0 694.0 L866.4 683.0 L852.0 668.0 L845.0 658.0 L837.0 650.0 L834.8 647.0 L834.0 644.0 L834.0 620.0 L837.4 614.0 L837.6 612.0 L831.4 601.0 L831.0 589.0 L833.6 582.0 L839.2 575.0 L840.0 570.0 L832.2 548.0 L837.2 540.0 L839.4 533.0 L840.0 527.0 L845.8 519.0 L846.0 502.0 L844.0 498.0 L832.0 487.0 L830.0 483.0 L830.2 480.0 L833.0 473.0 L831.4 466.0 L833.0 461.0 L833.0 453.0 L834.6 446.0 L837.0 442.2 L842.8 438.8 L844.0 435.0 L841.8 429.4 L836.0 424.2 L831.2 421.8 L826.0 413.0 L826.0 408.0 L824.0 400.0 L828.6 390.0 L828.0 382.0 L831.6 365.0 L831.4 363.0 L827.0 357.0 L824.0 355.4 L818.0 355.2 L810.0 356.8 L796.0 352.0 L787.0 354.0 L783.0 354.0 L778.0 353.0 L756.0 353.0 L749.0 350.8 L741.0 343.0 L736.0 336.0 L727.2 328.0 L726.0 325.0 L725.4 318.0 L717.6 299.0 L712.0 293.4 L706.0 290.0 L700.4 284.0 L699.0 280.0 L698.4 266.6 L680.0 266.4 L661.0 247.2 L654.0 245.2 L636.0 232.8 L616.0 229.0 L599.0 228.4 L589.0 224.8 L583.0 221.2 L573.0 218.0 L567.0 214.2 L561.0 213.2 L555.0 213.6 L548.0 208.6 L540.0 207.4 L535.0 201.8 L522.0 198.8 L508.0 191.6 L500.8 186.2 L480.0 185.8 L474.0 181.2 L457.0 175.0 L450.0 171.4 L422.0 164.0 L415.0 164.8 L414.0 164.2 L414.0 163.0"/>
-        <path class="mapanim__route ma-morph" d=""/>
-        <g class="ma-stops">
-          <g class="mapanim__stop" data-side="left" data-side-m="below-left"><circle cx="869" cy="706" r="9"/><text x="869" y="706">North Bay</text></g>
-          <g class="mapanim__stop" data-side="right"><circle cx="846" cy="520" r="9"/><text x="846" y="520">Temiskaming Shores</text></g>
-          <g class="mapanim__stop" data-side="above-right"><circle cx="699" cy="266" r="9"/><text x="699" y="266">Cochrane</text></g>
-          <g class="mapanim__stop" data-side="below-left"><circle cx="548" cy="208" r="9"/><text x="548" y="208">Kapuskasing</text></g>
-          <g class="mapanim__stop" data-side="below-left" data-side-m="above-left"><circle cx="414" cy="163" r="9"/><text x="414" y="163">Hearst</text></g>
-        </g>
-        <g class="ma-logo">
-          <path class="mapanim__lane ma-l1" pathLength="1" d="M0,17H76A80,80 0 0 1 156,97V171"/>
-          <path class="mapanim__lane ma-l2" pathLength="1" d="M0,71H76A26,26 0 0 1 102,97V171"/>
-          <use class="mapanim__word ma-word" href="#pw" x="227" y="54" style="fill:#FFFFFF"/>
-        </g>
-        <path class="ma-center" d="M0,44H76A53,53 0 0 1 129,97V171" fill="none" stroke="none"/>
-      </svg>
-      <div class="mapanim__ui" aria-hidden="true">
-        <span class="mapanim__n">01</span>
-        <div class="mapanim__cap">
-          <p class="is-on">Le Nord de l’Ontario, de North Bay à Hearst.</p>
-          <p>La route 11 s’allume : cinq villes, un trajet.</p>
-          <p>La carte s’efface : il reste le tracé et ses arrêts.</p>
-          <p>Simplifié : une droite, un seul virage arrondi.</p>
-          <p>Doublé : deux voies, un conducteur et un passager.</p>
-          <p>Le mot-symbole glisse à sa place : voici Onze.</p>
-        </div>
-        <div class="mapanim__prog"><i></i></div>
-        <div class="mapanim__ticks"><span class="is-on">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
+  <div class="sticky-track onze-track" id="onzeanim">
+    <div class="sticky-stage">
+      <div class="onze-anim" role="img" aria-label="La route 11 sur la carte, puis le tracé réel, simplifié, doublé, et le symbole Onze">
+        <img class="onze-anim__map" src="assets/anim/onze_map_pf.webp" width="1033" height="833" decoding="async" alt="">
+        <svg class="onze-anim__route" viewBox="0 0 1033 833" aria-hidden="true" focusable="false">
+          <path class="neon" pathLength="1" d="M140 110 L205 128 L280 155 L345 180 L400 196 L438 222 L470 265 L500 305 L535 352 L562 402 L592 450 L598 500 L588 545 L586 595 L604 646"/>
+        </svg>
+        <img class="onze-anim__step" data-step="1" src="assets/anim/onze_step1.jpg" width="356" height="300" decoding="async" alt="">
+        <img class="onze-anim__step" data-step="2" src="assets/anim/onze_step2.jpg" width="356" height="300" decoding="async" alt="">
+        <img class="onze-anim__step" data-step="3" src="assets/anim/onze_step3.jpg" width="353" height="300" decoding="async" alt="">
+        <svg class="onze-anim__logo" viewBox="0 0 173 171" aria-hidden="true"><use href="#lsym"/></svg>
       </div>
+      <ol class="onze-steps" aria-hidden="true"><li class="is-on">01</li><li>02</li><li>03</li></ol>
     </div>
   </div>
 
@@ -819,7 +799,6 @@
         <figure class="bleed rv" style="--nw:2560px"><div class="bleed__ph zoom"><img src="assets/mk/panneau.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Panneau publicitaire Onze Nuit au bord de la route 11 enneigée"></div><figcaption class="cap"><b>Panneau routier</b><span>Route 11</span></figcaption></figure>
         <figure class="bleed rv" style="--nw:2560px"><div class="bleed__ph zoom"><img src="assets/mk/arret.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Panneau d’arrêt Onze au bord d’une route qui traverse la forêt enneigée"></div><figcaption class="cap"><b>Arrêt de covoiturage</b><span>Point de rencontre</span></figcaption></figure>
         <figure class="bleed rv" style="--nw:2560px"><div class="bleed__ph zoom"><img src="assets/mk/onze-site-portable.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Ordinateur portable ouvert sur le site Onze.ca, devant une fenêtre donnant sur une rue enneigée"></div><figcaption class="cap"><b>Onze.ca</b><span>Sur un portable</span></figcaption></figure>
-        <figure class="bleed rv" style="--nw:2560px"><div class="bleed__ph zoom"><img src="assets/mk/application.webp" width="1600" height="873" loading="lazy" decoding="async" alt="Main gantée qui tient un téléphone avec l’application Onze, dans une rue de village enneigée"></div><figcaption class="cap"><b>L’application</b><span>Écran d’accueil</span></figcaption></figure>
         <figure class="bleed rv" style="--nw:2560px"><div class="bleed__ph zoom"><img src="assets/mk/app-hiver.webp" width="1800" height="982" loading="lazy" decoding="async" alt="Téléphone avec l’application Onze tenu par une main gantée dans une rue d’hiver"></div><figcaption class="cap"><b>L’application dehors</b><span>En hiver, d’une main</span></figcaption></figure>
         <figure class="bleed rv" style="--nw:2560px"><div class="bleed__ph zoom"><img src="assets/mk/ecran-verrouille.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Écran verrouillé d’un téléphone avec trois notifications Onze"></div><figcaption class="cap"><b>Notifications</b><span>Écran verrouillé</span></figcaption></figure>
         <figure class="bleed rv" style="--nw:2560px"><div class="bleed__ph zoom"><img src="assets/mk/billet-trajet.webp" width="1800" height="1005" loading="lazy" decoding="async" alt="Billet de trajet Onze Hearst – North Bay dans le portefeuille du téléphone, avec code QR"></div><figcaption class="cap"><b>Le billet de trajet</b><span>Portefeuille du téléphone</span></figcaption></figure>
@@ -900,7 +879,7 @@
       <p class="display rv" style="font-size:clamp(40px,5.4vw,80px)">On part <span class="acc">ensemble.</span></p>
       <div class="foot__row">
         <svg viewBox="0 0 703.35 171" style="--w:#FFFFFF" role="img" aria-label="Onze"><use href="#lh"/></svg>
-        <p class="spec">Cahier de normes Onze · version 4.2 · décembre 2026<br>Imed Amine Boulila · UA3, Image de marque · Collège La Cité</p>
+        <p class="spec">Cahier de normes Onze · version 4.3 · décembre 2026<br>Imed Amine Boulila · UA3, Image de marque · Collège La Cité</p>
       </div>
     </div>
   </footer>

@@ -354,3 +354,29 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   window.addEventListener("load", relayout);
 })();
+
+/* Animation carte → logo, reprise exacte du portfolio (imedboulila.vercel.app) */
+(function(){
+  var t=document.querySelector(".onze-track"); if(!t) return;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));} function lerp(a,b,x){return a+(b-a)*x;} function ease(x){return x*x*(3-2*x);}
+  var o={panel:t.querySelector(".onze-anim"),map:t.querySelector(".onze-anim__map"),route:t.querySelector(".onze-anim__route"),path:t.querySelector(".onze-anim__route .neon"),
+    s1:t.querySelector('[data-step="1"]'),s2:t.querySelector('[data-step="2"]'),s3:t.querySelector('[data-step="3"]'),logo:t.querySelector(".onze-anim__logo"),steps:t.querySelectorAll(".onze-steps li")};
+  function band(p,a,b,c,d){if(p<=a||p>=d)return 0;if(p<b)return ease((p-a)/(b-a));if(p<=c)return 1;return 1-ease((p-c)/(d-c));}
+  function set(p){
+    var draw=ease(clamp((p-0.03)/0.22,0,1)); o.path.style.strokeDashoffset=1-draw;
+    var fade=ease(clamp((p-0.28)/0.08,0,1)); o.map.style.opacity=1-fade; o.route.style.opacity=1-fade;
+    var o1=band(p,0.34,0.40,0.48,0.54),o2=band(p,0.50,0.56,0.62,0.68),o3=band(p,0.64,0.70,0.76,0.82);
+    var o4=ease(clamp((p-0.78)/0.08,0,1)),bg=ease(clamp((p-0.86)/0.08,0,1));
+    [[o.s1,o1],[o.s2,o2],[o.s3,o3]].forEach(function(s){s[0].style.opacity=s[1];s[0].style.transform="translate(-50%, -50%) scale("+lerp(0.94,1,s[1])+")";});
+    o.logo.style.opacity=o4; o.logo.style.transform="translate(-50%, -50%) scale("+lerp(0.92,1.12,o4*0.4+bg*0.6)+")";
+    o.logo.style.filter=bg>0?"drop-shadow(0 0 "+(14*bg)+"px rgba(242,80,30,"+(0.9*bg)+")) drop-shadow(0 0 "+(36*bg)+"px rgba(242,80,30,"+(0.5*bg)+"))":"none";
+    o.panel.style.backgroundColor="rgba(244,243,238,"+(1-bg)+")";
+    o.panel.style.boxShadow=bg>0?"0 30px 80px rgba(0,0,0,"+(0.45*(1-bg))+")":"";
+    var step=p<0.49?0:(p<0.63?1:2); o.steps.forEach(function(li,k){li.classList.toggle("is-on",k===step);});
+  }
+  function prog(){var r=t.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1);}
+  if(reduce){set(1);return;}
+  var tick=false; function up(){tick=false;set(prog());}
+  addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(up);}},{passive:true}); addEventListener("resize",up); up();
+})();
