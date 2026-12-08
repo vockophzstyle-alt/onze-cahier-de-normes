@@ -246,7 +246,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .back > .back__trame svg { width: 100%; height: 100%; }
 .back__veil { position: absolute; inset: 0; background: rgba(16,20,38,.55); }
 .back__logo { position: relative; width: 52%; }
-.back__plate { position: relative; background: var(--neige); padding: 4.5% 6%; border-radius: 6px; width: 60%; }
+.back__plate { position: relative; background: var(--neige); padding: 4.5% 6%; border-radius: 6px; width: 60%; box-shadow: 0 0 0 1px rgba(16,20,38,.08), 0 10px 28px rgba(16,20,38,.12); }
 .back__plate svg { width: 100%; height: auto; }
 .back__tag { position: absolute; left: 14px; bottom: 12px; font: 500 12px/16px "Inter", sans-serif; padding: 5px 9px; border-radius: 6px; background: rgba(255,255,255,.92); color: var(--nuit); }
 
